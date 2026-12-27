@@ -1,0 +1,71 @@
+{
+  "name": "medusa-plugin-grades",
+  "version": "1.0.0",
+  "description": "Grades.com reviews for Medusa v2: ask every customer for a Google review (and reviews on other sites) after an order is delivered or completed, with Grades.com Review Generation.",
+  "license": "MIT",
+  "author": "Grades.com <support@grades.com> (https://www.grades.com)",
+  "homepage": "https://www.grades.com/integrations",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/smart-sites/grades-medusa.git"
+  },
+  "bugs": "https://github.com/smart-sites/grades-medusa/issues",
+  "keywords": [
+    "medusa-plugin-integration",
+    "medusa-plugin-other",
+    "medusa-v2",
+    "medusa-plugin",
+    "medusa",
+    "medusajs",
+    "grades.com",
+    "grades",
+    "reviews",
+    "google reviews",
+    "review requests",
+    "customer reviews",
+    "ecommerce reviews",
+    "reputation"
+  ],
+  "files": [
+    ".medusa/server",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    "./package.json": "./package.json",
+    "./admin": {
+      "import": "./.medusa/server/src/admin/index.mjs",
+      "require": "./.medusa/server/src/admin/index.js",
+      "default": "./.medusa/server/src/admin/index.js"
+    },
+    "./*": "./.medusa/server/src/*.js"
+  },
+  "scripts": {
+    "build": "medusa plugin:build",
+    "dev": "medusa plugin:develop",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "medusa plugin:build"
+  },
+  "peerDependencies": {
+    "@medusajs/framework": "^2.4.0",
+    "@medusajs/medusa": "^2.4.0"
+  },
+  "devDependencies": {
+    "@medusajs/cli": "2.25.5",
+    "@medusajs/framework": "2.25.5",
+    "@medusajs/medusa": "2.25.5",
+    "@swc/core": "^1.7.28",
+    "@types/node": "^22.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.6.2",
+    "vitest": "^3.2.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
